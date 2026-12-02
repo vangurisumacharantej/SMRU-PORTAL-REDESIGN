@@ -361,7 +361,8 @@ export function PortalProvider({ children }: { children: ReactNode }) {
 
           const remarksByStatus: Record<TicketStatus, string> = {
             Submitted: 'Ticket received at student desk.',
-            'In Progress': `${ticket.assignedTeam} specialist assigned and actively reviewing the issue (Demo).`,
+            'Under Review': `${ticket.assignedTeam} is reviewing the request details (Demo).`,
+            'In Progress': `${ticket.assignedTeam} specialist assigned and actively addressing the issue (Demo).`,
             Resolved: `Resolution implemented by ${ticket.assignedTeam} (Demo).`,
             Closed: 'Confirmed resolved and archived in demonstration log.',
           };

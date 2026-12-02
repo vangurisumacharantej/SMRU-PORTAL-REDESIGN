@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { WelcomeBannerRibbons } from '../components/branding/RibbonDecor';
 import { SmruLogo } from '../components/branding/SmruLogo';
 import { NetworkStatusBanner } from '../components/notifications/NetworkStatusBanner';
 import { useAuth } from '../context/authStore';
@@ -164,31 +165,40 @@ export function VerifyOtpPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
-          className="w-full max-w-md rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-9"
+          className="w-full max-w-md overflow-hidden rounded-3xl border border-[#DCE7EE] bg-white shadow-sm"
         >
-          <div className="flex flex-col items-center text-center">
-            <SmruLogo size="lg" />
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-widest text-brand-700">
-              ST. MARY&apos;S REHABILITATION UNIVERSITY
-            </p>
-            <h1 className="mt-1 font-display text-xl font-bold text-brand-900">
-              Verify Demonstration OTP
-            </h1>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-              Enter the 6-digit demo code for{' '}
-              <span className="font-mono font-semibold text-slate-800">
-                {formatMaskedPhone(pendingOtp.phoneNumber)}
-              </span>
-            </p>
-            <button
-              type="button"
-              onClick={handleEditMobile}
-              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-900"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Edit mobile number
-            </button>
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#123B68] via-[#164A80] to-[#1D5B9B] px-7 py-6 text-center text-white">
+            <WelcomeBannerRibbons />
+            <div className="relative z-10 flex flex-col items-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm">
+                <SmruLogo size="md" className="h-11 w-11" />
+              </div>
+              <p className="mt-3 text-[11px] font-semibold uppercase tracking-widest text-[#F7B652]">
+                ST. MARY&apos;S REHABILITATION UNIVERSITY
+              </p>
+              <h1 className="mt-1 font-display text-xl font-bold text-white">
+                Verify Demonstration OTP
+              </h1>
+            </div>
           </div>
+
+          <div className="p-7 sm:p-8">
+            <div className="flex flex-col items-center text-center">
+              <p className="text-xs leading-relaxed text-slate-500">
+                Enter the 6-digit demo code for{' '}
+                <span className="font-mono font-semibold text-[#18334F]">
+                  {formatMaskedPhone(pendingOtp.phoneNumber)}
+                </span>
+              </p>
+              <button
+                type="button"
+                onClick={handleEditMobile}
+                className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#123B68] hover:text-[#1D5A9B]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Edit mobile number
+              </button>
+            </div>
 
           {/* Clearly Labeled DEMO OTP Mode Notice */}
           <div className="mt-5 rounded-2xl border border-gold-200 bg-gold-50/70 p-3.5 text-xs text-slate-700">
@@ -293,6 +303,7 @@ export function VerifyOtpPage() {
               <RefreshCw className={`h-3.5 w-3.5 ${isResending ? 'animate-spin' : ''}`} />
               Resend OTP
             </button>
+          </div>
           </div>
         </motion.div>
       </div>

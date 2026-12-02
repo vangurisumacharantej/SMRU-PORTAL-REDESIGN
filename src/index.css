@@ -5,39 +5,41 @@
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Official SMRU Color Palette */
-  --color-smru-navy: #173B70;
-  --color-smru-green: #459B78;
+  /* Approved Hybrid SMRU Color Palette */
+  --color-smru-navy: #123B68;
+  --color-smru-blue-soft: #EAF3F7;
+  --color-smru-green: #278568;
   --color-smru-orange: #F2A23A;
-  --color-smru-bg: #F7F9FC;
+  --color-smru-bg: #EAF3F7;
+  --color-smru-ink: #18334F;
 
-  /* Navy Scale anchored at #173B70 */
-  --color-brand-50: #eef3fa;
-  --color-brand-100: #d8e4f4;
-  --color-brand-200: #b5cbe9;
-  --color-brand-300: #86aadc;
-  --color-brand-400: #5584ca;
-  --color-brand-500: #3465b1;
-  --color-brand-600: #255094;
-  --color-brand-700: #1e4480;
-  --color-brand-800: #1a3f77;
-  --color-brand-900: #173B70;
-  --color-brand-950: #0f274c;
+  /* Deep Navy Scale anchored at #123B68 */
+  --color-brand-50: #edf4fb;
+  --color-brand-100: #d6e6f5;
+  --color-brand-200: #b2cfec;
+  --color-brand-300: #82b0de;
+  --color-brand-400: #4d89c8;
+  --color-brand-500: #2a6db3;
+  --color-brand-600: #1e5999;
+  --color-brand-700: #174b85;
+  --color-brand-800: #154377;
+  --color-brand-900: #123B68;
+  --color-brand-950: #0b2646;
 
-  /* Secondary Green Scale anchored at #459B78 */
-  --color-sage-50: #eef8f3;
-  --color-sage-100: #d6efe3;
-  --color-sage-200: #b0dfc9;
-  --color-sage-500: #459B78;
-  --color-sage-600: #368062;
-  --color-sage-700: #2b664f;
+  /* Secondary Green Scale anchored at #278568 */
+  --color-sage-50: #e9f5f0;
+  --color-sage-100: #cde9de;
+  --color-sage-200: #a0d6c2;
+  --color-sage-500: #278568;
+  --color-sage-600: #206f56;
+  --color-sage-700: #195844;
 
   /* Accent Orange Scale anchored at #F2A23A */
-  --color-gold-50: #fef6ea;
-  --color-gold-100: #fde8c8;
-  --color-gold-200: #fbd08e;
-  --color-gold-300: #f6b655;
-  --color-gold-400: #f2a23A;
+  --color-gold-50: #fef5e7;
+  --color-gold-100: #fde7c4;
+  --color-gold-200: #fbce87;
+  --color-gold-300: #f7b652;
+  --color-gold-400: #f4aa43;
   --color-gold-500: #F2A23A;
   --color-gold-600: #d98219;
   --color-gold-700: #b46215;
@@ -59,8 +61,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #F7F9FC;
-  color: #0f172a;
+  background-color: #EAF3F7;
+  color: #18334F;
 }
 
 button,
@@ -90,10 +92,10 @@ button:not(:disabled) {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #b8cddb;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #8aa7ba;
 }

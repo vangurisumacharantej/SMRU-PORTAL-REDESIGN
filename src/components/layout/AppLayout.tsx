@@ -20,7 +20,7 @@ export function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-smru-bg text-slate-900">
+    <div className="flex min-h-screen bg-[#EAF3F7] text-[#18334F]">
       <Sidebar
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -36,10 +36,10 @@ export function AppLayout() {
           <Outlet />
         </main>
 
-        <footer className="border-t border-slate-200/70 bg-white px-4 py-3 text-center text-[11px] text-slate-500 sm:px-6 lg:px-8">
+        <footer className="border-t border-[#D7E4EC] bg-white/90 px-4 py-3 text-center text-[11px] text-slate-500 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 sm:flex-row">
-            <span>
-              ST. MARY&apos;S REHABILITATION UNIVERSITY · Independent Student Services Portal Prototype
+            <span className="font-medium text-[#18334F]">
+              St. Mary&apos;s Rehabilitation University · Independent Student Services Portal Prototype
             </span>
             <span>
               Demonstration mode: local browser storage only — not connected to live university systems.

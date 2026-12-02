@@ -41,6 +41,7 @@ export function Badge({
 export function TicketStatusBadge({ status }: { status: TicketStatus }) {
   const map: Record<TicketStatus, { variant: BadgeVariant; dot: string }> = {
     Submitted: { variant: 'blue', dot: 'bg-blue-500' },
+    'Under Review': { variant: 'brand', dot: 'bg-brand-600' },
     'In Progress': { variant: 'amber', dot: 'bg-gold-500' },
     Resolved: { variant: 'emerald', dot: 'bg-sage-500' },
     Closed: { variant: 'neutral', dot: 'bg-slate-400' },

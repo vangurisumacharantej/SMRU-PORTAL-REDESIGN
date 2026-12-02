@@ -9,7 +9,12 @@ export type TicketCategory =
 
 export type TicketPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
 
-export type TicketStatus = 'Submitted' | 'In Progress' | 'Resolved' | 'Closed';
+export type TicketStatus =
+  | 'Submitted'
+  | 'Under Review'
+  | 'In Progress'
+  | 'Resolved'
+  | 'Closed';
 
 export interface TicketAttachment {
   id: string;

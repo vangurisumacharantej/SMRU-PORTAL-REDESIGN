@@ -26,12 +26,19 @@ import { formatDateTime, formatFileSize, formatShortDate } from '../utils/format
 const STATUS_FILTERS: ('All' | TicketStatus)[] = [
   'All',
   'Submitted',
+  'Under Review',
   'In Progress',
   'Resolved',
   'Closed',
 ];
 
-const TIMELINE_STEPS: TicketStatus[] = ['Submitted', 'In Progress', 'Resolved', 'Closed'];
+const TIMELINE_STEPS: TicketStatus[] = [
+  'Submitted',
+  'Under Review',
+  'In Progress',
+  'Resolved',
+  'Closed',
+];
 
 export function TrackTicketPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -50,6 +57,7 @@ export function TrackTicketPage() {
     return {
       total: tickets.length,
       Submitted: tickets.filter((t) => t.status === 'Submitted').length,
+      'Under Review': tickets.filter((t) => t.status === 'Under Review').length,
       'In Progress': tickets.filter((t) => t.status === 'In Progress').length,
       Resolved: tickets.filter((t) => t.status === 'Resolved').length,
       Closed: tickets.filter((t) => t.status === 'Closed').length,
@@ -161,7 +169,7 @@ export function TrackTicketPage() {
             )}
           </div>
 
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
             {TIMELINE_STEPS.map((step, idx) => {
               const completed = idx <= currentStepIndex;
               const isCurrent = idx === currentStepIndex;
@@ -306,14 +314,24 @@ export function TrackTicketPage() {
       className="space-y-6"
     >
       {/* Top KPI Strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="col-span-2 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:col-span-1">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <button
+          type="button"
+          onClick={() => setStatusFilter('All')}
+          className={`rounded-2xl border p-4 text-left shadow-xs transition-all ${
+            statusFilter === 'All'
+              ? 'border-[#123B68] bg-white ring-1 ring-[#123B68]'
+              : 'border-[#DCE7EE] bg-white hover:border-slate-300'
+          }`}
+        >
           <p className="text-[11px] font-medium text-slate-500">All Tickets</p>
-          <p className="mt-1 font-display text-2xl font-bold text-slate-900">
+          <p className="mt-1 font-display text-2xl font-bold text-[#18334F]">
             {countsByStatus.total}
           </p>
-        </div>
-        {(['Submitted', 'In Progress', 'Resolved', 'Closed'] as TicketStatus[]).map((status) => (
+        </button>
+        {(
+          ['Submitted', 'Under Review', 'In Progress', 'Resolved', 'Closed'] as TicketStatus[]
+        ).map((status) => (
           <button
             key={status}
             type="button"

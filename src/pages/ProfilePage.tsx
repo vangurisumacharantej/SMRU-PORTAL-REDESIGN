@@ -8,6 +8,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { WelcomeBannerRibbons } from '../components/branding/RibbonDecor';
 import { Badge } from '../components/ui/Badge';
 import { Card, CardHeader } from '../components/ui/Card';
 import { useAuth } from '../context/authStore';
@@ -115,8 +116,9 @@ export function ProfilePage() {
     >
       {/* Profile Identity Header */}
       <Card className="overflow-hidden">
-        <div className="bg-brand-900 px-6 py-7 text-white sm:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#123B68] via-[#174A80] to-[#1E5C9A] px-6 py-7 text-white sm:px-8">
+          <WelcomeBannerRibbons />
+          <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/15 font-display text-xl font-bold text-white ring-2 ring-gold-400/60">
                 {headerInitials}

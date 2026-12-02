@@ -7,8 +7,14 @@ import type {
   TicketStatus,
 } from '../types/portal';
 
-const TICKETS_STORAGE_KEY = 'smru_proto_v3_tickets';
-const TICKET_STATUS_SEQUENCE: TicketStatus[] = ['Submitted', 'In Progress', 'Resolved', 'Closed'];
+const TICKETS_STORAGE_KEY = 'smru_proto_v4_tickets';
+const TICKET_STATUS_SEQUENCE: TicketStatus[] = [
+  'Submitted',
+  'Under Review',
+  'In Progress',
+  'Resolved',
+  'Closed',
+];
 
 export interface CreateTicketPayload {
   studentId: string;

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { WelcomeBannerRibbons } from '../components/branding/RibbonDecor';
 import { SmruLogo } from '../components/branding/SmruLogo';
 import { BrandedLoader } from '../components/loading/BrandedLoader';
 import { NetworkStatusBanner } from '../components/notifications/NetworkStatusBanner';
@@ -102,39 +103,44 @@ export function OnboardingPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
-          className="w-full max-w-xl rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-9"
+          className="w-full max-w-xl overflow-hidden rounded-3xl border border-[#DCE7EE] bg-white shadow-sm"
         >
           {savedSuccess ? (
-            <div className="space-y-4 py-4 text-center">
+            <div className="space-y-4 p-8 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-50 text-sage-600 ring-1 ring-sage-200">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
-              <h2 className="font-display text-lg font-bold text-brand-900">
+              <h2 className="font-display text-lg font-bold text-[#18334F]">
                 Student Profile Saved
               </h2>
               <BrandedLoader message="Opening your student services dashboard..." />
             </div>
           ) : (
             <>
-              <div className="flex flex-col items-center border-b border-slate-100 pb-6 text-center">
-                <SmruLogo size="lg" />
-                <p className="mt-3 text-[11px] font-semibold uppercase tracking-widest text-brand-700">
-                  ST. MARY&apos;S REHABILITATION UNIVERSITY
-                </p>
-                <h1 className="mt-1 font-display text-2xl font-bold text-brand-900">
-                  Complete Your Student Profile
-                </h1>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                  First-time demonstration setup. Enter your basic academic details so we can
-                  personalize your portal.
-                </p>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-sage-50 px-3 py-1 text-xs font-semibold text-sage-700 ring-1 ring-sage-200">
-                  <Phone className="h-3.5 w-3.5" />
-                  Verified Mobile: {formatDisplayPhone(session.phoneNumber)}
+              <div className="relative overflow-hidden bg-gradient-to-r from-[#123B68] via-[#164A80] to-[#1D5B9B] px-7 py-6 text-center text-white">
+                <WelcomeBannerRibbons />
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm">
+                    <SmruLogo size="md" className="h-11 w-11" />
+                  </div>
+                  <p className="mt-3 text-[11px] font-semibold uppercase tracking-widest text-[#F7B652]">
+                    ST. MARY&apos;S REHABILITATION UNIVERSITY
+                  </p>
+                  <h1 className="mt-1 font-display text-2xl font-bold text-white">
+                    Complete Your Student Profile
+                  </h1>
+                  <p className="mt-1 max-w-md text-xs leading-relaxed text-blue-100/90">
+                    First-time demonstration setup. Enter your basic academic details so we can
+                    personalize your portal.
+                  </p>
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
+                    <Phone className="h-3.5 w-3.5 text-[#A0D6C2]" />
+                    Verified Mobile: {formatDisplayPhone(session.phoneNumber)}
+                  </div>
                 </div>
               </div>
 
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4 p-7 sm:p-9">
                 <div>
                   <label
                     htmlFor="onboard-name"

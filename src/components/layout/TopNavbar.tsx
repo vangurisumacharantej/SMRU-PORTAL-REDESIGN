@@ -34,7 +34,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   '/': { title: 'Student Dashboard', breadcrumb: 'Overview' },
   '/canteen': { title: 'Campus Canteen', breadcrumb: 'Canteen & Dining' },
   '/raise-ticket': { title: 'Raise Support Ticket', breadcrumb: 'Raise Ticket' },
-  '/track-ticket': { title: 'Track Tickets', breadcrumb: 'Track Ticket' },
+  '/track-ticket': { title: 'Track My Tickets', breadcrumb: 'Track Tickets' },
   '/profile': { title: 'Student Profile', breadcrumb: 'Profile' },
   '/settings': { title: 'Portal Settings', breadcrumb: 'Settings' },
 };
@@ -136,11 +136,11 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                   setSearchQuery('');
                   navigate(`/track-ticket?ticketId=${t.id}`);
                 }}
-                className="flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-slate-50"
+                className="flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[#F3F8FB]"
               >
-                <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
+                <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-[#123B68]" />
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-slate-900">{t.subject}</p>
+                  <p className="truncate text-xs font-semibold text-[#18334F]">{t.subject}</p>
                   <p className="font-mono text-[11px] text-slate-500">
                     {t.id} · {t.status}
                   </p>
@@ -163,16 +163,16 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                   setSearchQuery('');
                   navigate(`/canteen?search=${encodeURIComponent(m.name)}`);
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-slate-50"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[#F3F8FB]"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <UtensilsCrossed className="h-4 w-4 shrink-0 text-gold-600" />
+                  <UtensilsCrossed className="h-4 w-4 shrink-0 text-[#278568]" />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-slate-900">{m.name}</p>
+                    <p className="truncate text-xs font-semibold text-[#18334F]">{m.name}</p>
                     <p className="text-[11px] text-slate-500">{m.category}</p>
                   </div>
                 </div>
-                <span className="shrink-0 text-xs font-semibold text-brand-900">
+                <span className="shrink-0 text-xs font-semibold text-[#123B68]">
                   {formatCurrency(m.price)}
                 </span>
               </button>
@@ -183,7 +183,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
     );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white">
+    <header className="sticky top-0 z-30 border-b border-[#D7E4EC] bg-white">
       <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Left: Mobile Trigger + Compact Brand Mark + Title & Breadcrumb */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
@@ -191,7 +191,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-900 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:outline-none lg:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D7E4EC] text-[#18334F] transition-colors hover:bg-[#F3F8FB] focus-visible:ring-2 focus-visible:ring-[#123B68] focus-visible:outline-none lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -199,7 +199,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
           <Link
             to="/"
             aria-label="SMRU Home"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white p-1 lg:hidden"
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D7E4EC] bg-white p-1 sm:flex lg:hidden"
           >
             <SmruLogo size="sm" className="h-7 w-7" />
           </Link>
@@ -209,17 +209,17 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
               aria-label="Breadcrumb"
               className="hidden items-center gap-1 text-[11px] font-medium text-slate-400 sm:flex"
             >
-              <Link to="/" className="hover:text-brand-800">
+              <Link to="/" className="hover:text-[#123B68]">
                 SMRU Portal
               </Link>
               <ChevronRight className="h-3 w-3" />
               <span className="text-slate-600">{meta.breadcrumb}</span>
             </nav>
             <div className="flex items-center gap-2">
-              <h1 className="truncate font-display text-sm font-bold text-brand-900 sm:text-base lg:text-lg">
+              <h1 className="truncate font-display text-sm font-bold text-[#18334F] sm:text-base lg:text-lg">
                 {meta.title}
               </h1>
-              <span className="hidden shrink-0 whitespace-nowrap rounded-md bg-gold-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold-700 ring-1 ring-gold-200 sm:inline-flex">
+              <span className="hidden shrink-0 whitespace-nowrap rounded-full bg-[#FEF4E4] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#C47416] ring-1 ring-[#F2A23A]/35 sm:inline-flex">
                 Demo Prototype
               </span>
             </div>
@@ -227,7 +227,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
         </div>
 
         {/* Center/Right: Search + Notifications + Profile Menu */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {/* Desktop & Tablet Quick Search */}
           <div ref={searchRef} className="relative hidden md:block">
             <div className="relative flex items-center">
@@ -242,14 +242,14 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                 }}
                 placeholder="Search tickets or menu..."
                 aria-label="Search portal"
-                className="w-60 rounded-xl border border-slate-200 bg-smru-bg py-2 pr-8 pl-10 text-sm text-slate-800 placeholder:text-slate-400 transition-all focus:w-72 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100 focus:outline-none lg:w-72 lg:focus:w-84"
+                className="w-64 rounded-full border border-[#D7E4EC] bg-[#F5F9FC] py-2 pr-8 pl-10 text-xs text-[#18334F] placeholder:text-slate-400 transition-all focus:w-76 focus:border-[#123B68] focus:bg-white focus:ring-2 focus:ring-[#123B68]/15 focus:outline-none lg:w-72 lg:focus:w-80"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 text-slate-400 hover:text-slate-600"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -263,7 +263,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
                   transition={{ duration: 0.14 }}
-                  className="absolute right-0 z-40 mt-2 w-84 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+                  className="absolute right-0 z-40 mt-2 w-84 overflow-hidden rounded-2xl border border-[#D7E4EC] bg-white shadow-xl"
                 >
                   {renderSearchResultsList(() => setSearchOpen(false))}
                 </motion.div>
@@ -281,13 +281,17 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
             }}
             aria-label={mobileSearchOpen ? 'Close search' : 'Search portal'}
             aria-expanded={mobileSearchOpen}
-            className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:outline-none md:hidden ${
+            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-[#123B68] focus-visible:outline-none md:hidden ${
               mobileSearchOpen
-                ? 'border-brand-300 bg-brand-50 text-brand-900'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-brand-900'
+                ? 'border-[#123B68]/30 bg-[#EAF3F7] text-[#123B68]'
+                : 'border-[#D7E4EC] bg-white text-[#18334F] hover:bg-[#F5F9FC]'
             }`}
           >
-            {mobileSearchOpen ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
+            {mobileSearchOpen ? (
+              <X className="h-[18px] w-[18px]" />
+            ) : (
+              <Search className="h-[18px] w-[18px]" />
+            )}
           </button>
 
           {/* Notifications Dropdown */}
@@ -300,11 +304,11 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
               }}
               aria-label="Open notifications"
               aria-expanded={notifOpen}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-brand-900 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:outline-none"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#D7E4EC] bg-white text-[#18334F] transition-colors hover:bg-[#F5F9FC] focus-visible:ring-2 focus-visible:ring-[#123B68] focus-visible:outline-none"
             >
               <Bell className="h-[18px] w-[18px]" />
               {unreadNotificationsCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2A23A] px-1 text-[10px] font-bold text-white ring-2 ring-white">
                   {unreadNotificationsCount}
                 </span>
               )}
@@ -317,11 +321,11 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl sm:w-96"
+                  className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-2xl border border-[#D7E4EC] bg-white shadow-xl sm:w-96"
                 >
                   <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                     <div>
-                      <p className="font-display text-sm font-semibold text-slate-900">
+                      <p className="font-display text-sm font-semibold text-[#18334F]">
                         Sample Notifications
                       </p>
                       <p className="text-[11px] text-slate-500">
@@ -333,7 +337,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                         <button
                           type="button"
                           onClick={markAllNotificationsRead}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-brand-800 hover:bg-brand-50"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-[#123B68] hover:bg-[#EAF3F7]"
                         >
                           <CheckCheck className="h-3.5 w-3.5" />
                           Mark read
@@ -367,17 +371,17 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                             setNotifOpen(false);
                             navigate(n.linkTo);
                           }}
-                          className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50 ${
-                            n.read ? 'bg-white' : 'bg-brand-50'
+                          className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F5F9FC] ${
+                            n.read ? 'bg-white' : 'bg-[#EAF3F7]/70'
                           }`}
                         >
                           <span
                             className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                              n.read ? 'bg-slate-200' : 'bg-brand-700'
+                              n.read ? 'bg-slate-200' : 'bg-[#278568]'
                             }`}
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-semibold text-slate-900">{n.title}</p>
+                            <p className="text-xs font-semibold text-[#18334F]">{n.title}</p>
                             <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
                               {n.message}
                             </p>
@@ -402,17 +406,17 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
               }}
               aria-label="Student profile menu"
               aria-expanded={profileOpen}
-              className={`flex h-10 items-center gap-2.5 rounded-xl border py-1 pr-2.5 pl-1.5 transition-all focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:outline-none ${
+              className={`flex h-10 items-center gap-2.5 rounded-full border py-1 pr-3 pl-1.5 transition-all focus-visible:ring-2 focus-visible:ring-[#123B68] focus-visible:outline-none ${
                 profileOpen
-                  ? 'border-brand-300 bg-brand-50/60 shadow-2xs'
-                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                  ? 'border-[#123B68]/40 bg-[#EAF3F7] shadow-2xs'
+                  : 'border-[#D7E4EC] bg-[#F8FBFD] hover:border-[#B6CEDC] hover:bg-white'
               }`}
             >
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-900 font-display text-xs font-semibold text-white">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#123B68] font-display text-xs font-semibold text-white">
                 {displayInitials}
               </div>
               <div className="hidden text-left sm:block">
-                <p className="max-w-[145px] truncate text-xs font-semibold leading-none text-slate-900">
+                <p className="max-w-[145px] truncate text-xs font-semibold leading-none text-[#18334F]">
                   {displayName}
                 </p>
                 <p className="mt-1 whitespace-nowrap text-[10px] leading-none text-slate-500">
@@ -421,7 +425,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
               </div>
               <ChevronDown
                 className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${
-                  profileOpen ? 'rotate-180 text-brand-700' : ''
+                  profileOpen ? 'rotate-180 text-[#123B68]' : ''
                 }`}
               />
             </button>
@@ -433,15 +437,15 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 z-40 mt-2 w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+                  className="absolute right-0 z-40 mt-2 w-64 overflow-hidden rounded-2xl border border-[#D7E4EC] bg-white shadow-xl"
                 >
-                  <div className="border-b border-slate-100 bg-smru-bg px-4 py-3">
-                    <p className="text-xs font-semibold text-slate-900">{displayName}</p>
+                  <div className="border-b border-slate-100 bg-[#F4F9FC] px-4 py-3">
+                    <p className="text-xs font-semibold text-[#18334F]">{displayName}</p>
                     <p className="truncate text-[11px] text-slate-500">
                       {profile?.course ?? 'Demo Student Preview'}
                     </p>
                     {profile && (
-                      <p className="mt-1.5 inline-block rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-medium text-brand-900">
+                      <p className="mt-1.5 inline-block rounded-md bg-[#EAF3F7] px-2 py-0.5 text-[10px] font-medium text-[#123B68]">
                         {profile.yearOfStudy}
                         {profile.semester ? ` · ${profile.semester}` : ''}
                       </p>
@@ -454,7 +458,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                         setProfileOpen(false);
                         navigate('/profile');
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-brand-900"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#18334F] transition-colors hover:bg-[#F3F8FB]"
                     >
                       <UserCircle className="h-4 w-4 text-slate-400" />
                       Student Profile
@@ -465,7 +469,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                         setProfileOpen(false);
                         navigate('/raise-ticket');
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-brand-900"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#18334F] transition-colors hover:bg-[#F3F8FB]"
                     >
                       <MessageSquarePlus className="h-4 w-4 text-slate-400" />
                       Raise Support Ticket
@@ -476,7 +480,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                         setProfileOpen(false);
                         navigate('/settings');
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-brand-900"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#18334F] transition-colors hover:bg-[#F3F8FB]"
                     >
                       <Settings className="h-4 w-4 text-slate-400" />
                       Portal Settings
@@ -489,7 +493,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                         setProfileOpen(false);
                         resetDemoData();
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-gold-700 transition-colors hover:bg-gold-50"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#C47416] transition-colors hover:bg-[#FEF5E7]"
                     >
                       <RotateCcw className="h-4 w-4" />
                       Reset Demonstration Data
@@ -536,16 +540,16 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
                   setSearchQuery(e.target.value);
                   setSearchOpen(true);
                 }}
-                placeholder="Search tickets or menu..."
+                placeholder="Search tickets, canteen items..."
                 aria-label="Search portal mobile"
-                className="w-full rounded-xl border border-slate-200 bg-smru-bg py-2 pr-8 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100 focus:outline-none"
+                className="w-full rounded-full border border-[#D7E4EC] bg-[#F5F9FC] py-2 pr-8 pl-10 text-sm text-[#18334F] placeholder:text-slate-400 focus:border-[#123B68] focus:bg-white focus:ring-2 focus:ring-[#123B68]/15 focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear mobile search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -553,7 +557,7 @@ export function TopNavbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }
             </div>
 
             {searchQuery.trim().length > 0 && (
-              <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <div className="mt-2 overflow-hidden rounded-xl border border-[#D7E4EC] bg-white shadow-sm">
                 {renderSearchResultsList(() => {
                   setSearchOpen(false);
                   setMobileSearchOpen(false);

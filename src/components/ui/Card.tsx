@@ -11,8 +11,10 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] ${
-        hover ? 'transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md' : ''
+      className={`rounded-2xl border border-[#DCE7EE] bg-white shadow-[0_4px_20px_-8px_rgba(18,59,104,0.08)] ${
+        hover
+          ? 'transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-[0_12px_28px_-10px_rgba(18,59,104,0.16)]'
+          : ''
       } ${className}`}
     >
       {children}
@@ -32,9 +34,11 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4 ${className}`}>
+    <div
+      className={`flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4 ${className}`}
+    >
       <div>
-        <h2 className="font-display text-base font-semibold text-slate-900">{title}</h2>
+        <h2 className="font-display text-base font-bold text-[#18334F]">{title}</h2>
         {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

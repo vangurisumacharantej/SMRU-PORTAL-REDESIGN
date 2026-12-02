@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { WelcomeBannerRibbons } from '../components/branding/RibbonDecor';
 import { SmruLogo } from '../components/branding/SmruLogo';
 import { NetworkStatusBanner } from '../components/notifications/NetworkStatusBanner';
 import { useAuth } from '../context/authStore';
@@ -62,14 +63,15 @@ export function LoginPage() {
           className="w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm lg:grid lg:grid-cols-12"
         >
           {/* Left Institutional Panel */}
-          <div className="flex flex-col justify-between bg-brand-900 p-7 text-white sm:p-9 lg:col-span-5">
-            <div className="space-y-6">
+          <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#123B68] via-[#164A80] to-[#1D5B9B] p-7 text-white sm:p-9 lg:col-span-5">
+            <WelcomeBannerRibbons />
+            <div className="relative z-10 space-y-6">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-xs">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm">
                   <SmruLogo size="md" className="h-11 w-11" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-gold-400">
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-[#F7B652]">
                     Student Portal
                   </p>
                   <h1 className="font-display text-sm font-bold leading-snug tracking-wide text-white sm:text-base">
@@ -82,16 +84,16 @@ export function LoginPage() {
                 <h2 className="font-display text-2xl font-bold leading-tight text-white">
                   Campus services, unified for students.
                 </h2>
-                <p className="text-xs leading-relaxed text-brand-100/90">
-                  Access campus canteen pre-ordering, raise student support tickets, and track
-                  resolutions from one streamlined student services workspace.
+                <p className="text-xs leading-relaxed text-blue-100/90">
+                  Access sample canteen pre-ordering, raise support tickets, and track
+                  demonstration ticket timelines from one clean student workspace.
                 </p>
               </div>
             </div>
 
-            <div className="mt-8 space-y-3 border-t border-white/15 pt-5">
-              <div className="flex items-start gap-2.5 text-xs text-brand-100">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sage-200" />
+            <div className="relative z-10 mt-8 space-y-3 border-t border-white/15 pt-5 pb-6 lg:pb-8">
+              <div className="flex items-start gap-2.5 text-xs text-blue-100">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#A0D6C2]" />
                 <span>
                   Proposed Phone + OTP Sign-In Prototype. No real SMS is dispatched and no official
                   university credentials are collected.
