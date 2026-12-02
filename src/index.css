@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Official SMRU Color Palette */
+  --color-smru-navy: #173B70;
+  --color-smru-green: #459B78;
+  --color-smru-orange: #F2A23A;
+  --color-smru-bg: #F7F9FC;
+
+  /* Navy Scale anchored at #173B70 */
+  --color-brand-50: #eef3fa;
+  --color-brand-100: #d8e4f4;
+  --color-brand-200: #b5cbe9;
+  --color-brand-300: #86aadc;
+  --color-brand-400: #5584ca;
+  --color-brand-500: #3465b1;
+  --color-brand-600: #255094;
+  --color-brand-700: #1e4480;
+  --color-brand-800: #1a3f77;
+  --color-brand-900: #173B70;
+  --color-brand-950: #0f274c;
+
+  /* Secondary Green Scale anchored at #459B78 */
+  --color-sage-50: #eef8f3;
+  --color-sage-100: #d6efe3;
+  --color-sage-200: #b0dfc9;
+  --color-sage-500: #459B78;
+  --color-sage-600: #368062;
+  --color-sage-700: #2b664f;
+
+  /* Accent Orange Scale anchored at #F2A23A */
+  --color-gold-50: #fef6ea;
+  --color-gold-100: #fde8c8;
+  --color-gold-200: #fbd08e;
+  --color-gold-300: #f6b655;
+  --color-gold-400: #f2a23A;
+  --color-gold-500: #F2A23A;
+  --color-gold-600: #d98219;
+  --color-gold-700: #b46215;
+}
+
+:root {
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #F7F9FC;
+  color: #0f172a;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
